@@ -1,0 +1,15 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <button class="navbar-toggler" type="button" (click)="isOpen = !isOpen">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div [class.collapse]="!isOpen" class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li *ngFor="let item of items" class="nav-item">
+                    <a class="nav-link" [routerLink]="'/'+item.key"
+                        routerLinkActive="active text-primary fw-bold">{{item.value}}</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

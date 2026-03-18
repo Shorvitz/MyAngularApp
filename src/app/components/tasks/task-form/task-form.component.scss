@@ -1,0 +1,42 @@
+/* סידור כל השדות */
+form {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+/* כותרות ותגי טקסט */
+form label {
+  font-weight: 500;
+}
+
+/* רשימת משימות */
+ul {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0;
+  list-style: none;
+}
+
+ul li {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background-color: #e9ecef;
+}
+
+/* צבעים לפי עדיפות */
+li span {
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* כפתור */
+button {
+  margin-top: 10px;
+}
+
+/* הודעות שגיאה Bootstrap כבר מוגדרות ב-is-invalid וב-invalid-feedback */

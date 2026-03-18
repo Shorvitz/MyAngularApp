@@ -1,0 +1,27 @@
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th *ngFor="let column of columns">{{column.value}}</th>
+                <th>פעולות</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of tasks">
+                <td *ngFor="let column of columns">
+                    <span> {{task[column.key]}}</span>
+                </td>
+                <td>
+                    <span>
+                        <i class="bi bi-pencil-square ms-2" (click)="editItem(task)"></i>
+                        <i class="bi bi-trash" (click)="deleteItem(task)"></i>
+                    </span>
+                    <span></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div *ngIf="openDialog" class="position-fixed top-50 start-50 translate-middle w-75" style="z-index: 1055;">
+    <app-task-form [task]="dataItem" (closeDialog)="closeDialog($event)"></app-task-form>
+</div>

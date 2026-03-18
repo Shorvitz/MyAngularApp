@@ -1,0 +1,30 @@
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header text-primary text-center border-0">
+                <h5 class="m-2">{{title}}</h5>
+            </div>
+            <div class="card-body">
+                <form [formGroup]="form" scrollToFirstError (submit)="saveTask()">
+                    <app-input-text label="כותרת משימה" formControlName="title"></app-input-text>
+                    <app-textarea label="תיאור משימה" formControlName="description"></app-textarea>
+                    <app-input-select label="עדיפות" [options]="priorities"
+                        formControlName="priority"></app-input-select>
+                    <app-input-text type="date" label="תאריך יעד" type="date"
+                        formControlName="dueDate"></app-input-text>
+                    <app-input-select label="סטטוס" [options]="statuses" formControlName="status"></app-input-select>
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn btn-primary ms-2">
+                            <i class="bi bi-check-circle ms-2"></i>
+                            <span>{{btnLabel}}</span>
+                        </button>
+                        <button *ngIf="task" type="button" class="btn btn-outline-primary" (click)="cancelEdit()">
+                            <i class="bi bi-x-circle ms-2"></i>
+                            <span>ביטול</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

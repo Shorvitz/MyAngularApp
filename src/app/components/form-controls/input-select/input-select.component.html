@@ -1,0 +1,13 @@
+<div class="form-group mb-4">
+    <label *ngIf="label" [for]="label">
+        <span>{{label}}:</span>{{value}}
+        <span *ngIf="hasRequiredField(control)" class="required">*</span>
+    </label>
+    <div class="mb-3">
+        <select class="form-select border-primary border-2" [ngModel]="value" (change)="onSelectChange($event)"
+            (blur)="onTouched()" [disabled]="disabled">
+            <option value=""></option>
+            <option *ngFor="let option of options" [value]="option">{{option}}</option>
+        </select>
+    </div>
+</div>

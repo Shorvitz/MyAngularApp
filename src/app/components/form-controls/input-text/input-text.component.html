@@ -1,0 +1,10 @@
+<div class="form-group mb-4">
+    <label *ngIf="label" [for]="label">
+        <span>{{label}}:</span>
+        <span *ngIf="hasRequiredField(control)" class="required">*</span>
+    </label>
+    <div class="mb-3">
+        <input [type]="type" class="form-control border-primary border-2" [value]="value" (input)="onInput($event)" (blur)="onTouched()"
+            [disabled]="disabled" [appFormError]="control" />
+    </div>
+</div>
